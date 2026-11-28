@@ -116,6 +116,9 @@ static ZEND_NAMED_FUNCTION(scalar_objects_indirection_func)
 #else
 	fci.no_separation = 1;
 #endif
+#if PHP_VERSION_ID >= 80600
+	fci.consumed_args = 0;
+#endif
 
 #if PHP_VERSION_ID < 70300
 	fcc.initialized = 1;
